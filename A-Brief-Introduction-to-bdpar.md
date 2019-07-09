@@ -52,7 +52,7 @@ The package have four input data implemented, which are:
 <div style="text-align: justify">
 
 bdpar is able to load data source from multiple sources. In fact, by
-default is fully compatible with Twitter (twtid), SMS (tsms) and Youtube
+default is fully compatible with Twitter (twtid), SMS (tsms) and YouTube
 (ytbid) data sources. However, new data loaders can be easily
 implemented by implementing (i) a new class implementing *obtainSource*
 and *obtainDate* abstract methods from the *Instance* class and (ii) a
@@ -109,13 +109,13 @@ ExtractorTytb <- R6Class(
 
 ### Enabling a new Instance.
 
-In order to automatically execute the new Instance class
-(ExtractorTytb), is must be registered by (i) including the new class in
+In order to automatically execute the new *Instance* class
+(*ExtractorTytb*), is must be registered by (i) including the new class in
 the default *InstanceFactory* class or (ii) implementing a customized
 class that inherits from *InstanceFactory*. Below is shown an example
-describing how a new class (InstanceFactoryCustom) is implemented. As
-can be seen, this new class (inherited from InstanceFactory) overrides
-the **createInstance()** method from parent class and registers two
+describing how a new class (*InstanceFactoryCustom*) is implemented. As
+can be seen, this new class (inherited from *InstanceFactory*) overrides
+the *createInstance()* method from parent class and registers two
 extractors: *ExtractorEml* and *ExtractorTytb*.
 
 ``` r
