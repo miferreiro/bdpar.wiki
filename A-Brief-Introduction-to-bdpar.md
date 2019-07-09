@@ -7,7 +7,7 @@ application are explained and how the features it offers can be
 extended.
 
 In case of any more specific doubt, use the package help through
-*?bdpa4R*.
+*?bdpar*.
 
 ## Instance
 
@@ -51,7 +51,7 @@ The package have four input data implemented, which are:
 
 <div style="text-align: justify">
 
-bdpa4r is able to load data source from multiple sources. In fact, by
+bdpar is able to load data source from multiple sources. In fact, by
 default is fully compatible with Twitter (twtid), SMS (tsms) and Youtube
 (ytbid) data sources. However, new data loaders can be easily
 implemented by implementing (i) a new class implementing *obtainSource*
@@ -121,7 +121,7 @@ extractors: *ExtractorEml* and *ExtractorTytb*.
 ``` r
 library(R6)
 library(tools)
-library(bdpa4R)
+library(bdpar)
 InstanceFactoryCustom <- R6Class(
   "InstanceFactoryCustom",
   public = list(
@@ -149,19 +149,10 @@ InstanceFactoryCustom <- R6Class(
 A pipe consists of a simple task responsible for generating a new output
 by applying some transformations over the input data. A set of
 sequentially interconnected pipes to achieve a required result is called
-pipeline. Pipes in bdpa4r are represented as *PipeGeneric* class while
+pipeline. Pipes in bdpar are represented as *PipeGeneric* class while
 the pipelining process is defined through *TypePipe* abstract class. It
 should be noted that *TypePipe* should include a set of pipes
 (*PipeGeneric* class) representing the whole preprocessing flow.
-
-A Pipe is one of the tasks of a problem that has been segmented to
-achieve a simpler solution. Specifically, this package aims to be able
-to segment the large volume of data into simple tasks and
-computationally assumable to achieve the required result.
-
-The class that represents this concept is called *PipeGeneric*. It is an
-abstract class that inherit different Pipes created to include them in
-the preprocessing flow.
 
 ### Dependencies
 
@@ -322,7 +313,7 @@ handling of the information of these files will be done through the
 
 ## How to create your customized Pipe
 
-Additionally, in order to improve the customization capabilities, bdpa4r
+Additionally, in order to improve the customization capabilities, bdpar
 allows to easily desing and develop new personalized pipes by
 implementing the pipe method included in the *PipeGeneric* class
 (inheritance relation). The code included below, exemplified the
@@ -384,7 +375,7 @@ RemovesWhiteSpaces <- R6Class(
 ## Flow of Pipes (pipelining proccess)
 
 Flow of pipes is the set of pipes that comprising the whole
-preprocessing proccess. By default bdpa4r provides a default pipelining
+preprocessing proccess. By default bdpar provides a default pipelining
 proccess (implemented in *SerialPipes*) comprising all the 18 available
 pipes.
 
@@ -417,7 +408,7 @@ The code included below shows a pipelining example comprising 18 pipes:
 
 ### Create your own flow of Pipes
 
-Additionally, in order to build a flexible framework, bdpa4r allows
+Additionally, in order to build a flexible framework, bdpar allows
 users to define their own (and customized) flow of pipes. To accomplish
 this task, it is necessary to create a new class that inherits from
 *TypePipe* and implements the *pipeAll()* method. Below is included an
@@ -425,7 +416,7 @@ example of how a new pipe (called *TestPipe*) is created:
 
 ``` r
 library(R6)
-library(bdpa4R)
+library(bdpar)
 TestPipe <- R6Class(
   "TestPipe",
   inherit = TypePipe,
@@ -483,7 +474,7 @@ text format to use in case there are multipart emails (plain text or
 text in html format). It is important to keep in mind that if the
 parameters are not needed, the value can be omitted. The description of
 the structure of the configuration file can be accessed through the
-package help interface (?Bbp4aR). It is important to indicate that the
+package help interface (?Bbpar). It is important to indicate that the
 tool has a default template that can be modified by the user through the
 parameter *editConfigurationFile*, in both simple and advanced mode.
 
@@ -525,6 +516,6 @@ cachePathYtbid = <<cache_path_ytbid>>
 
 # Development
 
-The *bdpa4R* package is also available in a development version at the
+The *bdpar* package is also available in a development version at the
 Github development page:
-[github.com/miferreiro/bdpa4R](https://github.com/miferreiro/bdpa4R)
+[github.com/miferreiro/bdpar](https://github.com/miferreiro/bdpar)
